@@ -1,0 +1,6 @@
+{
+  "name": "genius-prototype-v16-multigrade",
+  "version": "1.8.50",
+  "private": true,
+  "main": "desktop/main.cjs"
+}
