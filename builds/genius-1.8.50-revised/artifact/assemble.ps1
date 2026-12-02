@@ -12,6 +12,6 @@ try {
   $stream.Dispose()
 }
 $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $out).Hash.ToLowerInvariant()
-if ($actual -ne '5dd2e93b648e37572b40bb11cb7bf12520bf8c07fc26148b9c3e052d1e510553') { throw "SHA-256 mismatch: $actual" }
+if ($actual -ne '11e0b660934d7b6d8af2e9c116a4735f9370132c163d6e1151ff3e4a862a4ace') { throw "SHA-256 mismatch: $actual" }
 Write-Host "Готово: $out"
 Write-Host "SHA-256: $actual"
