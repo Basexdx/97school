@@ -23,5 +23,5 @@ bash ./assemble.sh
 Ожидаемый SHA-256:
 
 ```
-11e0b660934d7b6d8af2e9c116a4735f9370132c163d6e1151ff3e4a862a4ace
+3dad4d39a8222a35319ac23db3a511869cca07284da2e22addcf5b3d43c99f81
 ```
