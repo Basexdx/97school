@@ -1,0 +1,304 @@
+:root {
+  --experience-cyan: #36c7ff;
+  --experience-gold: #f5bb3e;
+  --experience-ink: #041426;
+}
+
+html.cosmo-genius-restored .profile-level-card {
+  isolation: isolate;
+  background-color: #031426 !important;
+  background-image:
+    linear-gradient(90deg, rgba(1, 13, 27, 0.02) 0 34%, rgba(2, 17, 33, 0.2) 53%, rgba(2, 13, 27, 0.08) 100%),
+    var(--season-cosmic-art),
+    url("/experience-refresh/starfield-extension.svg") !important;
+  background-position: center, left center, center !important;
+  background-repeat: no-repeat, no-repeat, repeat !important;
+  background-size: cover, auto 100%, 980px 540px !important;
+}
+
+html.cosmo-genius-restored .profile-level-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+html.cosmo-genius-restored .profile-level-copy > small {
+  color: #f4f9ff !important;
+  background: rgba(2, 15, 29, 0.88) !important;
+  border-color: rgba(112, 199, 255, 0.56) !important;
+  box-shadow: 0 7px 22px rgba(0, 4, 12, 0.34) !important;
+  text-shadow: 0 1px 3px #000 !important;
+}
+
+.profile-study-planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.85fr);
+  gap: 18px;
+  margin: 20px 0 28px;
+  color: #eaf6ff;
+}
+
+.study-calendar,
+.study-homework {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  background: linear-gradient(145deg, rgba(4, 31, 57, 0.96), rgba(2, 17, 35, 0.97));
+  border: 1px solid rgba(65, 159, 220, 0.4);
+  border-radius: 20px;
+  box-shadow: 0 18px 48px rgba(0, 5, 15, 0.24), inset 0 1px rgba(255,255,255,.035);
+}
+
+.study-planner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.study-planner-header h2,
+.study-homework h2 {
+  margin: 0;
+  color: #f7fbff;
+  font-size: clamp(18px, 2vw, 24px);
+}
+
+.study-calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.study-calendar-nav strong {
+  min-width: 150px;
+  color: #bfe9ff;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.study-calendar-nav button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  color: #dff5ff;
+  background: #082c4a;
+  border: 1px solid rgba(81, 174, 231, .46);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.study-calendar-nav button:hover,
+.study-calendar-nav button:focus-visible {
+  color: #fff;
+  background: #0a4772;
+  outline: 2px solid rgba(65, 200, 255, .55);
+}
+
+.study-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(38px, 1fr));
+  gap: 7px;
+}
+
+.study-weekday {
+  padding: 3px 0 7px;
+  color: #7fb7d8;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.study-day {
+  position: relative;
+  display: flex;
+  min-height: 58px;
+  padding: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+  color: #d9e8f4;
+  background: rgba(4, 29, 52, .66);
+  border: 1px solid rgba(71, 137, 181, .24);
+  border-radius: 12px;
+  font: inherit;
+}
+
+.study-day.is-muted { opacity: .25; }
+.study-day.is-today { box-shadow: inset 0 0 0 2px var(--experience-cyan); }
+.study-day.has-lesson { cursor: help; }
+.study-day.has-lesson::after {
+  width: 8px;
+  height: 8px;
+  margin-top: 3px;
+  background: var(--lesson-color, #42bdf1);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--lesson-color, #42bdf1);
+  content: "";
+}
+.study-day.event-test { --lesson-color: #9c7cff; background: rgba(74, 49, 126, .42); }
+.study-day.event-independent { --lesson-color: #ff9a4f; background: rgba(116, 62, 25, .42); }
+.study-day.event-control { --lesson-color: #f2c84b; background: rgba(117, 87, 12, .46); }
+
+.study-day-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 30;
+  width: min(250px, 70vw);
+  padding: 11px 12px;
+  color: #dfefff;
+  background: #03172c;
+  border: 1px solid rgba(82, 183, 244, .62);
+  border-radius: 11px;
+  box-shadow: 0 14px 32px rgba(0,0,0,.4);
+  opacity: 0;
+  pointer-events: none;
+  text-align: left;
+  transform: translate(-50%, 6px);
+  transition: opacity .16s ease, transform .16s ease;
+}
+.study-day-tooltip strong { display: block; margin-bottom: 4px; color: #fff; }
+.study-day:hover .study-day-tooltip,
+.study-day:focus-visible .study-day-tooltip { opacity: 1; transform: translate(-50%, 0); }
+
+.study-calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 14px;
+  color: #9dbbd1;
+  font-size: 12px;
+}
+.study-calendar-legend span::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  background: var(--legend-color);
+  border-radius: 50%;
+  content: "";
+}
+
+.study-homework > p {
+  margin: 6px 0 16px;
+  color: #91b5ce;
+  font-size: 13px;
+}
+.study-homework-list { display: grid; gap: 10px; }
+.study-homework-item {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 12px;
+  padding: 13px;
+  background: rgba(5, 39, 67, .72);
+  border: 1px solid rgba(73, 147, 195, .3);
+  border-left: 3px solid var(--lesson-color, #42bdf1);
+  border-radius: 12px;
+}
+.study-homework-item.event-test { --lesson-color: #9c7cff; }
+.study-homework-item.event-independent { --lesson-color: #ff9a4f; }
+.study-homework-item.event-control { --lesson-color: #f2c84b; }
+.study-homework-date { color: #8fd8ff; font-size: 12px; font-weight: 700; text-align: center; }
+.study-homework-date strong { display: block; color: #fff; font-size: 22px; line-height: 1; }
+.study-homework-copy strong { display: block; margin-bottom: 4px; color: #fff; font-size: 14px; }
+.study-homework-copy p { margin: 0; color: #b8cfe1; font-size: 13px; line-height: 1.4; }
+
+/* Каталог учёных: портрет слева, место рождения — справа. */
+.scientist-grid {
+  grid-template-columns: 1fr !important;
+  gap: 18px !important;
+}
+
+.scientist-card {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(210px, 31%) minmax(0, 1fr) !important;
+  min-height: 245px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #03172b var(--birthplace-art, url("/experience-refresh/places/europe.svg")) right center / 72% 100% no-repeat !important;
+  border: 1px solid rgba(62, 155, 218, .48) !important;
+  border-radius: 19px !important;
+  text-align: left !important;
+}
+
+.scientist-card::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, rgba(2,12,24,.02) 18%, #04182a 36%, rgba(3,19,36,.72) 61%, rgba(2,14,28,.32));
+  content: "";
+  pointer-events: none;
+}
+
+.scientist-card-photo {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 245px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  border-radius: 0 !important;
+}
+.scientist-card-photo::after {
+  position: absolute;
+  top: -8%;
+  right: -10px;
+  bottom: -8%;
+  width: 20px;
+  background: radial-gradient(ellipse at center, rgba(255,191,70,.95), rgba(255,143,32,.08) 52%, transparent 70%);
+  filter: blur(1px);
+  content: "";
+}
+.scientist-card-photo img { width: 100% !important; height: 100% !important; min-height: 245px; object-fit: cover !important; object-position: center 18% !important; }
+
+.scientist-card-copy {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  min-width: 0;
+  padding: 24px clamp(22px, 4vw, 52px) !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start !important;
+}
+.scientist-card-copy strong { color: #fff !important; font-size: clamp(26px, 3.2vw, 46px) !important; line-height: 1.04 !important; }
+.scientist-card-copy em { margin-top: 13px !important; color: var(--experience-gold) !important; font-size: 15px !important; font-style: normal !important; font-weight: 700 !important; }
+.scientist-card-copy em::before { content: "◷  "; }
+.scientist-card-copy p { max-width: 760px; margin: 15px 0 0 !important; color: #d3e2ef !important; font-size: 16px !important; line-height: 1.5 !important; }
+.scientist-card-copy b { margin-top: 15px !important; color: #70d7ff !important; }
+
+.scientist-profile {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(90deg, rgba(3,17,31,.1), rgba(2,17,33,.82)), var(--birthplace-art, url("/experience-refresh/places/europe.svg")) !important;
+  background-position: center, right center !important;
+  background-size: cover, 72% 100% !important;
+  background-repeat: no-repeat !important;
+}
+
+@media (max-width: 900px) {
+  .profile-study-planner { grid-template-columns: 1fr; }
+  .scientist-card { grid-template-columns: minmax(160px, 35%) minmax(0, 1fr) !important; }
+  .scientist-card-copy strong { font-size: clamp(24px, 5vw, 36px) !important; }
+}
+
+@media (max-width: 620px) {
+  html.cosmo-genius-restored .profile-level-card {
+    background-position: center, 18% center, center !important;
+    background-size: cover, auto 100%, 760px 420px !important;
+  }
+  .study-calendar, .study-homework { padding: 15px 12px; }
+  .study-planner-header { align-items: flex-start; flex-direction: column; }
+  .study-calendar-grid { gap: 4px; }
+  .study-day { min-height: 46px; padding: 6px; border-radius: 9px; }
+  .scientist-card { grid-template-columns: 118px 1fr !important; min-height: 210px !important; }
+  .scientist-card-photo, .scientist-card-photo img { min-height: 210px !important; }
+  .scientist-card-copy { padding: 16px 14px !important; }
+  .scientist-card-copy strong { font-size: 22px !important; }
+  .scientist-card-copy em { margin-top: 8px !important; font-size: 12px !important; }
+  .scientist-card-copy p { margin-top: 9px !important; font-size: 13px !important; }
+  .scientist-card-copy b { display: none; }
+}

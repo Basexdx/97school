@@ -54,10 +54,10 @@
   background:
     linear-gradient(
       90deg,
-      rgba(1, 10, 20, 0.82) 0%,
-      rgba(2, 15, 29, 0.64) 31%,
-      rgba(2, 13, 25, 0.18) 58%,
-      rgba(1, 8, 16, 0.08) 100%
+      rgba(1, 10, 20, 0.3) 0%,
+      rgba(2, 15, 29, 0.2) 32%,
+      rgba(2, 13, 25, 0.1) 60%,
+      rgba(1, 8, 16, 0.06) 100%
     ),
     linear-gradient(
       180deg,
@@ -93,9 +93,9 @@
 }
 
 .seasonal-brand-tagline {
-  margin: 5px 0 0 33px;
+  margin: 6px 0 0 33px;
   color: rgba(238, 246, 252, 0.86);
-  font-size: clamp(11px, 0.84vw, 14px);
+  font-size: clamp(12px, 0.95vw, 16px);
   font-weight: 450;
   letter-spacing: 0.015em;
   line-height: 1;
@@ -116,10 +116,10 @@
 .seasonal-login-active .genius-room-copy {
   position: absolute;
   top: 50%;
-  left: 0;
+  left: 50%;
   z-index: 2;
-  width: min(390px, 34vw);
-  transform: translateY(calc(-50% - 196px));
+  width: min(440px, calc(100vw - 48px));
+  transform: translate(-50%, calc(-50% - 214px));
 }
 
 .seasonal-login-active .genius-room-copy h1,
@@ -150,10 +150,10 @@
 .seasonal-login-active .genius-room-entry {
   position: absolute;
   top: 50%;
-  left: 0;
+  left: 50%;
   z-index: 2;
-  width: min(390px, 34vw);
-  transform: translateY(-50%);
+  width: min(440px, calc(100vw - 48px));
+  transform: translate(-50%, -50%);
 }
 
 .seasonal-login-active .genius-room-login.local-login-panel {
@@ -270,15 +270,15 @@
   .seasonal-login-shade {
     background: linear-gradient(
       90deg,
-      rgba(1, 10, 20, 0.86),
-      rgba(1, 12, 23, 0.48) 65%,
-      rgba(1, 8, 16, 0.2)
+      rgba(1, 10, 20, 0.46),
+      rgba(1, 12, 23, 0.28) 65%,
+      rgba(1, 8, 16, 0.14)
     );
   }
 
   .seasonal-login-active .genius-room-copy,
   .seasonal-login-active .genius-room-entry {
-    width: min(390px, 48vw);
+    width: min(440px, calc(100vw - 48px));
   }
 }
 

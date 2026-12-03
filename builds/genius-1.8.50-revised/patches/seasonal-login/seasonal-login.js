@@ -23,8 +23,8 @@
 
   const EFFECTS = {
     winter: {
-      desktop: 54,
-      mobile: 24,
+      desktop: 126,
+      mobile: 54,
       minSize: 1.2,
       maxSize: 5.2,
       minSpeed: 14,
@@ -196,8 +196,9 @@
 
     createParticle(initial = false) {
       const config = EFFECTS[this.environment.season];
+      const fullWidth = this.environment.season === "winter";
       return {
-        x: random(this.width * 0.43, this.width * 1.03),
+        x: random(fullWidth ? -20 : this.width * 0.43, this.width * 1.03),
         y: initial
           ? random(-this.height * 0.15, this.height * 0.74)
           : random(-80, -12),
@@ -308,7 +309,8 @@
           particle.y += Math.sin(particle.phase * 1.7) * 4 * delta;
         if (
           particle.y > this.height * 0.78 ||
-          particle.x < this.width * 0.38 ||
+          particle.x <
+            (season === "winter" ? -this.width * 0.08 : this.width * 0.38) ||
           particle.x > this.width * 1.08
         ) {
           particle = this.createParticle(false);
