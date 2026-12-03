@@ -1,0 +1,236 @@
+:root {
+  --experience-cyan: #36c7ff;
+  --experience-gold: #f5bb3e;
+  --experience-ink: #041426;
+}
+
+html.cosmo-genius-restored .profile-level-card {
+  position: relative;
+  isolation: isolate;
+  background-image:
+    linear-gradient(90deg, rgba(4, 28, 49, 0.18), rgba(2, 14, 29, 0.08)),
+    url("/experience-refresh/starfield-extension.svg") !important;
+  background-color: #031426 !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, repeat !important;
+  background-size: cover, 980px 540px !important;
+}
+
+html.cosmo-genius-restored .profile-level-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--season-cosmic-art);
+  background-position: left center;
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  content: "";
+  opacity: 0.78;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 36%, rgba(0, 0, 0, 0.78) 50%, transparent 70%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 36%, rgba(0, 0, 0, 0.78) 50%, transparent 70%);
+}
+
+html.cosmo-genius-restored .profile-level-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+html.cosmo-genius-restored .profile-level-copy > small {
+  color: #f4f9ff !important;
+  background: rgba(2, 15, 29, 0.88) !important;
+  border-color: rgba(112, 199, 255, 0.56) !important;
+  box-shadow: 0 7px 22px rgba(0, 4, 12, 0.34) !important;
+  text-shadow: 0 1px 3px #000 !important;
+}
+
+.profile-study-planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.85fr);
+  gap: 18px;
+  margin: 20px 0 28px;
+  color: #eaf6ff;
+}
+
+.study-calendar,
+.study-homework {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  background: linear-gradient(145deg, rgba(4, 31, 57, 0.96), rgba(2, 17, 35, 0.97));
+  border: 1px solid rgba(65, 159, 220, 0.4);
+  border-radius: 20px;
+  box-shadow: 0 18px 48px rgba(0, 5, 15, 0.24), inset 0 1px rgba(255,255,255,.035);
+}
+
+.study-planner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.study-planner-header h2,
+.study-homework h2 {
+  margin: 0;
+  color: #f7fbff;
+  font-size: clamp(18px, 2vw, 24px);
+}
+
+.study-calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.study-calendar-nav strong {
+  min-width: 150px;
+  color: #bfe9ff;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.study-calendar-nav button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  color: #dff5ff;
+  background: #082c4a;
+  border: 1px solid rgba(81, 174, 231, .46);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.study-calendar-nav button:hover,
+.study-calendar-nav button:focus-visible {
+  color: #fff;
+  background: #0a4772;
+  outline: 2px solid rgba(65, 200, 255, .55);
+}
+
+.study-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(38px, 1fr));
+  gap: 7px;
+}
+
+.study-weekday {
+  padding: 3px 0 7px;
+  color: #7fb7d8;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.study-day {
+  position: relative;
+  display: flex;
+  min-height: 58px;
+  padding: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+  color: #d9e8f4;
+  background: rgba(4, 29, 52, .66);
+  border: 1px solid rgba(71, 137, 181, .24);
+  border-radius: 12px;
+  font: inherit;
+}
+
+.study-day.is-muted { opacity: .25; }
+.study-day.is-today { box-shadow: inset 0 0 0 2px var(--experience-cyan); }
+.study-day.has-lesson { cursor: help; }
+.study-day.has-lesson::after {
+  width: 8px;
+  height: 8px;
+  margin-top: 3px;
+  background: var(--lesson-color, #42bdf1);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--lesson-color, #42bdf1);
+  content: "";
+}
+.study-day.event-test { --lesson-color: #9c7cff; background: rgba(74, 49, 126, .42); }
+.study-day.event-independent { --lesson-color: #ff9a4f; background: rgba(116, 62, 25, .42); }
+.study-day.event-control { --lesson-color: #f2c84b; background: rgba(117, 87, 12, .46); }
+
+.study-day-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 30;
+  width: min(250px, 70vw);
+  padding: 11px 12px;
+  color: #dfefff;
+  background: #03172c;
+  border: 1px solid rgba(82, 183, 244, .62);
+  border-radius: 11px;
+  box-shadow: 0 14px 32px rgba(0,0,0,.4);
+  opacity: 0;
+  pointer-events: none;
+  text-align: left;
+  transform: translate(-50%, 6px);
+  transition: opacity .16s ease, transform .16s ease;
+}
+.study-day-tooltip strong { display: block; margin-bottom: 4px; color: #fff; }
+.study-day:hover .study-day-tooltip,
+.study-day:focus-visible .study-day-tooltip { opacity: 1; transform: translate(-50%, 0); }
+
+.study-calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 14px;
+  color: #9dbbd1;
+  font-size: 12px;
+}
+.study-calendar-legend span::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  background: var(--legend-color);
+  border-radius: 50%;
+  content: "";
+}
+
+.study-homework > p {
+  margin: 6px 0 16px;
+  color: #91b5ce;
+  font-size: 13px;
+}
+.study-homework-list { display: grid; gap: 10px; }
+.study-homework-item {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 12px;
+  padding: 13px;
+  background: rgba(5, 39, 67, .72);
+  border: 1px solid rgba(73, 147, 195, .3);
+  border-left: 3px solid var(--lesson-color, #42bdf1);
+  border-radius: 12px;
+}
+.study-homework-item.event-test { --lesson-color: #9c7cff; }
+.study-homework-item.event-independent { --lesson-color: #ff9a4f; }
+.study-homework-item.event-control { --lesson-color: #f2c84b; }
+.study-homework-date { color: #8fd8ff; font-size: 12px; font-weight: 700; text-align: center; }
+.study-homework-date strong { display: block; color: #fff; font-size: 22px; line-height: 1; }
+.study-homework-copy strong { display: block; margin-bottom: 4px; color: #fff; font-size: 14px; }
+.study-homework-copy p { margin: 0; color: #b8cfe1; font-size: 13px; line-height: 1.4; }
+
+@media (max-width: 900px) {
+  .profile-study-planner { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  html.cosmo-genius-restored .profile-level-card::before {
+    background-position: 18% center;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.75) 58%, transparent 92%);
+    mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.75) 58%, transparent 92%);
+  }
+  .study-calendar, .study-homework { padding: 15px 12px; }
+  .study-planner-header { align-items: flex-start; flex-direction: column; }
+  .study-calendar-grid { gap: 4px; }
+  .study-day { min-height: 46px; padding: 6px; border-radius: 9px; }
+}
