@@ -348,8 +348,8 @@
     tabs.setAttribute("aria-label", "Тип входа");
     tabs.innerHTML = `
       <span class="seasonal-role-indicator" aria-hidden="true"></span>
-      <button class="seasonal-role-tab" type="button" role="tab" data-role="student" aria-selected="true">Вход ученика</button>
-      <button class="seasonal-role-tab" type="button" role="tab" data-role="teacher" aria-selected="false">Вход учителя</button>
+      <button class="seasonal-role-tab" type="button" role="tab" data-role="student" aria-selected="true">Ученик</button>
+      <button class="seasonal-role-tab" type="button" role="tab" data-role="teacher" aria-selected="false">Учитель</button>
     `;
     tabs.addEventListener("click", (event) => {
       const button = event.target.closest(".seasonal-role-tab");
@@ -380,7 +380,11 @@
     document.body.classList.add("seasonal-login-active");
     addTagline(host);
     addRoleTabs(host);
-    if (!environment) environment = new SeasonalEnvironment(host);
+    const layersMissing = !host.querySelector(".seasonal-login-backgrounds");
+    if (!environment || environment.host !== host || layersMissing) {
+      if (environment) environment.destroy();
+      environment = new SeasonalEnvironment(host);
+    }
   };
 
   const observer = new MutationObserver(enhance);
